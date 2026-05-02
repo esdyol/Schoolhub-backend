@@ -47,7 +47,7 @@ def require_env(name):
 if ENVIRONMENT == 'production':
     SECRET_KEY = os.environ.get('SECRET_KEY', 'insecure-default-secret-key')
 else:
-    SECRET_KEY = config('SECRET_KEY', default='django-insecure-k3$!%d=r(3=u&c$7g73g@$0$#d_i4=b31m*7$n@z)m0p%a^w5$')
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-k3$!%d=r(3=u&c$7g73g@$0$#d_i4=b31m*7$n@z)m0p%a^w5$')
     SECRET_KEY = os.environ.get(
         'SECRET_KEY',
         'django-insecure-development-key-at-least-32-bytes'
