@@ -1,0 +1,1 @@
+"""SchoolHub Django project package."""
