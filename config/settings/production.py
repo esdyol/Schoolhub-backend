@@ -62,8 +62,19 @@ STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Logging in production
-LOGGING['root']['level'] = 'WARNING'
-LOGGING['handlers']['file']['filename'] = '/var/log/schoolhub/schoolhub.log'
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+}
 
 # Celery in production
 CELERY_TASK_ALWAYS_EAGER = False
