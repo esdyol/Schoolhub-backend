@@ -1,10 +1,12 @@
-﻿amqp==5.3.1
+amqp==5.3.1
 asgiref==3.11.1
 astroid==3.0.3
 asttokens==3.0.1
 attrs==25.4.0
-autobahn==25.12.2
-Automat==25.4.16
+autobahn
+Automat
+Twisted
+txaio
 billiard==4.2.4
 black==23.12.1
 cbor2==5.8.0
@@ -100,8 +102,6 @@ sqlparse==0.5.5
 stack-data==0.6.3
 tomlkit==0.14.0
 traitlets==5.14.3
-Twisted==25.5.0
-txaio==25.12.2
 typing_extensions==4.15.0
 tzdata==2025.3
 ujson==5.11.0
