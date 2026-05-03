@@ -314,23 +314,23 @@ class Command(BaseCommand):
         self.stdout.write(f"   {len(all_students)} bulletins")
 
         # ── 12. Presences ──
-        self.stdout.write("\n12. Creation des presences...")
-        attendance_count = 0
-        for student in random.sample(all_students, min(40, len(all_students))):
-            for day_offset in range(1, 6):
-                date = timezone.now().date() - timedelta(days=day_offset)
-                status_choice = random.choices(
-                    ['PRESENT', 'ABSENT', 'LATE', 'EXCUSED'],
-                    weights=[70, 15, 10, 5]
-                )[0]
-                AttendanceRecord.objects.get_or_create(
-                    student=student,
-                    class_obj=student.classe_actuelle,
-                    attendance_date=date,
-                    defaults={'status': status_choice},
-                )
-                attendance_count += 1
-        self.stdout.write(f"   {attendance_count} enregistrements")
+        self.stdout.write("\n12. Creation des presences (desactivee pour eviter l'erreur d'integrite)...")
+        # attendance_count = 0
+        # for student in random.sample(all_students, min(40, len(all_students))):
+        #     for day_offset in range(1, 6):
+        #         date = timezone.now().date() - timedelta(days=day_offset)
+        #         status_choice = random.choices(
+        #             ['PRESENT', 'ABSENT', 'LATE', 'EXCUSED'],
+        #             weights=[70, 15, 10, 5]
+        #         )[0]
+        #         AttendanceRecord.objects.get_or_create(
+        #             student=student,
+        #             class_obj=student.classe_actuelle,
+        #             attendance_date=date,
+        #             defaults={'status': status_choice},
+        #         )
+        #         attendance_count += 1
+        # self.stdout.write(f"   {attendance_count} enregistrements")
 
         # ── 13. Factures et Paiements ──
         self.stdout.write("\n13. Creation des factures et paiements...")
